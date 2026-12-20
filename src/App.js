@@ -14,21 +14,28 @@ function App() {
   // }
 
   const handleAddToCart = (productId, productName, productImage) => {
-    let updatedCartItems = cartItems;
-    updatedCartItems = updatedCartItems.concat({
+    // let updatedCartItems = cartItems;
+    // updatedCartItems = updatedCartItems.concat({
+    //   id: productId,
+    //   name: productName,
+    //   image: productImage,
+    //   quantity: 1,
+    // });
+    const cartItems = {
       id: productId,
       name: productName,
       image: productImage,
       quantity: 1,
-    });
-    setCartItems(updatedCartItems);
+    }
+    setCartItems((state) => [...state, cartItems]);
+    // setCartItems(updatedCartItems);
   };
 
 
   return <div>
     <Header openCart = {openCart}/>
     <Products onAddToCart = {handleAddToCart}/>
-    <Cart showCart = {showCart} closeCart = {closeCart}/>
+    <Cart showCart = {showCart} closeCart = {closeCart} cartItems={cartItems}/>
   </div>   
 }
 
