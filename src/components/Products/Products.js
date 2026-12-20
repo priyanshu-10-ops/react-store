@@ -6,7 +6,7 @@ import "./Products.css"
 //Every div should have a key
 
 //Extracted from Products function using props
-function Product({id, name, image}){
+function Product({id, name, image, onAddToCart}){
   return (
     <div key={id} className="product">
       <img
@@ -14,21 +14,24 @@ function Product({id, name, image}){
         alt= {name}
       />
       <div className="product-name">{name}</div>
-      <button className="yellow-button"> Add to Cart</button>
+      <button className="yellow-button" onClick={()=>onAddToCart(id, name, image)}> 
+        Add to Cart
+      </button>
     </div>
   );
 }
 
-function Products(){
+function Products({ onAddToCart }){
   return (
     <div className="products-container">
       
         {productsData.map(product => (
           <Product 
-            key={product.id} 
+            key = {product.id} 
             id = {product.id} 
             name = {product.name} 
             image = {product.image}
+            onAddToCart = {onAddToCart}
           />
         ))}
 
