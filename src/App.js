@@ -16,19 +16,30 @@ function App() {
   const handleAddToCart = (productId, productName, productImage) => {
     // let updatedCartItems = cartItems;
     // updatedCartItems = updatedCartItems.concat({
-    //   id: productId,
+      //   id: productId,
     //   name: productName,
     //   image: productImage,
     //   quantity: 1,
     // });
-    const cartItems = {
-      id: productId,
-      name: productName,
-      image: productImage,
-      quantity: 1,
+    const productInCartIndex = cartItems.findIndex( 
+      item => item.id===productId //item.id checks the id of all the products and sees if it matches with productId
+    );
+
+    if(productInCartIndex === -1){
+      const cartItem = {
+        id: productId,
+        name: productName,
+        image: productImage,
+        quantity: 1,
+      };
+      setCartItems((state) => [...state, cartItem]);
     }
-    setCartItems((state) => [...state, cartItems]);
-    // setCartItems(updatedCartItems);
+    else{
+      const updatedCartItems = [...cartItems]; // Shallow copy: new array, same inner object refs
+      updatedCartItems[productInCartIndex].quantity += 1;
+      setCartItems(updatedCartItems);
+    }
+    
   };
 
 
