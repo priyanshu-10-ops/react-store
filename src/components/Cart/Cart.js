@@ -1,7 +1,7 @@
 import Modal from "../UI/Modal";
-import "./Cart.css"
+import "./Cart.css";
 
-function CartItem({ id, name, image, quantity }) {
+function CartItem({ id, name, image, quantity, onIncQuantity, onDecQuantity }) {
   return (
     <div className="cart-item">
       <div className="item-img">
@@ -12,12 +12,18 @@ function CartItem({ id, name, image, quantity }) {
         <div className="item-qty">
           Qty: {quantity}
           <div>
-            <button className="yellow-button qty-button qty-plus-button">
+            <button
+              className="yellow-button qty-button qty-plus-button"
+              onClick={() => onIncQuantity(id)}
+            >
               +
             </button>
           </div>
           <div>
-            <button className="yellow-button qty-button qty-minus-button">
+            <button
+              className="yellow-button qty-button qty-minus-button"
+              onClick={() => onDecQuantity(id)}
+            >
               -
             </button>
           </div>
@@ -27,29 +33,43 @@ function CartItem({ id, name, image, quantity }) {
   );
 }
 
-function Cart({ showCart, closeCart, cartItems }) {
+function Cart({
+  showCart,
+  closeCart,
+  cartItems,
+  onIncQuantity,
+  onDecQuantity,
+}) {
   return (
     <Modal show={showCart} onClose={closeCart}>
       <div className="cart-container">
         <div className="cart-heading">Cart</div>
-        {cartItems.map((item) => (
-          <CartItem
-            key={item.id}
-            id={item.id}
-            name={item.name}
-            image={item.image}
-            quantity={item.quantity}
-          />
-        ))}
+        {cartItems.length > 0 ? (
+          cartItems.map((item) => (
+            <CartItem
+              key={item.id}
+              id={item.id}
+              name={item.name}
+              image={item.image}
+              quantity={item.quantity}
+              onIncQuantity={onIncQuantity}
+              onDecQuantity={onDecQuantity}
+            />
+          ))
+        ) : (
+          <div className="empty-cart">Cart is empty</div>
+        )}
         <div className="cart-buttons">
           <button className="black-button close-cart" onClick={closeCart}>
             Close
           </button>
-          <button className="yellow-button" onClick={closeCart}>
-            Checkout
-          </button>
+          {cartItems.length > 0 && (
+            <button className="yellow-button" onClick={closeCart}>
+              Checkout
+            </button>
+          )}
         </div>
-      </div>    
+      </div>
     </Modal>
   );
 }
